@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TheWeddingHub.Ng</title>
+<meta name="claude:search" content="Draft homepage for a Lagos, Nigeria wedding photography studio. Visitors browse white wedding and traditional engagement photos, read about the team and fill in a form to check if their wedding date is available. Black-and-white editorial look with full-screen photography, like a luxury wedding photographer's portfolio site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: hushed, elegant, black and white, the photos do the talking
+   IDEA a two-chapter wedding album: Nigerian couples marry twice (traditional + white), the site shows both
+   PICTURE full-screen recessional photo; below, the two ceremonies side by side, then the album grid
+   COLOUR pure white, near-black ink and bands, one thin champagne gold taken from the lace and gele beads
+   TYPE Cormorant Garamond display + Jost text; spaced small caps only in the nav (requested from the reference site)
+   LAYOUT laptop: photo fills the screen with the title in its lower-left corner; phone: same photo cropped tall, then stacked sections */
+:root{color-scheme:light;--bg:#fff;--ink:#111;--soft:#5c5a57;--line:#e6e2dc;--gold:#a8844e;--black:#0c0c0c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Jost,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,4.4vw,52px)}
+p{margin:0 0 1em}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border:1px solid currentColor;text-decoration:none;font:500 13px/1 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;background:none;color:inherit;cursor:pointer;transition:background .2s,color .2s}
+.btn.solid{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.light:hover{background:#fff;color:var(--ink)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);color:#fff;transition:background .3s,color .3s}
+header.solid{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+.logo{font:600 24px/1 "Cormorant Garamond",serif;text-decoration:none;white-space:nowrap}
+.logo span{color:var(--gold)}
+nav ul{list-style:none;margin:0;padding:0;display:flex;gap:26px;align-items:center}
+nav a,nav button.sub{font:500 12px/1 Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;background:none;border:0;color:inherit;padding:10px 0;cursor:pointer}
+nav li{position:relative}
+.drop{position:absolute;top:100%;left:-18px;min-width:190px;background:#fff;color:var(--ink);border:1px solid var(--line);padding:8px 18px;display:none}
+.drop a{display:block;padding:12px 0}
+nav li:hover .drop,nav li:focus-within .drop{display:block}
+nav .cta{border:1px solid currentColor;padding:12px 16px}
+.menu{display:none;background:none;border:1px solid currentColor;color:inherit;height:44px;padding:0 14px;font:500 12px Jost;letter-spacing:.16em;text-transform:uppercase}
+@media(max-width:980px){
+.menu{display:block}
+nav{position:fixed;inset:64px 0 auto;background:#fff;color:var(--ink);border-bottom:1px solid var(--line);display:none;max-height:calc(100svh - 64px);overflow:auto}
+nav.open{display:block}
+nav ul{flex-direction:column;align-items:stretch;gap:0;padding:8px max(5vw,16px) 20px}
+nav li a,nav button.sub{display:block;padding:14px 0;width:100%;text-align:left}
+.drop{position:static;display:block;border:0;padding:0 0 0 16px}
+nav .cta{text-align:center;margin-top:10px}
+header.open{background:#fff;color:var(--ink)}
+}
+/* hero */
+.hero{position:relative;height:100svh;min-height:560px;max-height:1100px;color:#fff;display:grid;align-items:end;overflow:hidden;background:var(--black)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 30%;animation:drift 18s ease-out both}
+@keyframes drift{from{transform:scale(1.08)}to{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.hero img{animation:none}html{scroll-behavior:auto}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7),rgba(0,0,0,.4) 32%,transparent 55%),linear-gradient(to bottom,rgba(0,0,0,.3),transparent 18%)}
+.hero .in{position:relative;z-index:1;text-shadow:0 1px 14px rgba(0,0,0,.35);padding:0 max(5vw,16px) clamp(40px,8vh,88px);max-width:660px}
+.hero h1{font-size:clamp(26px,3.2vw,44px);letter-spacing:.08em;text-transform:uppercase;line-height:1.1;margin-bottom:12px}
+.hero p{font:italic 500 clamp(20px,2vw,26px)/1.3 "Cormorant Garamond",serif;opacity:.95;margin-bottom:24px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+/* stats */
+.stats{background:var(--black);color:#fff;padding:30px max(5vw,16px)}
+.stats ul{list-style:none;margin:0 auto;padding:0;max-width:1240px;display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:20px 40px}
+.stats b{display:block;font:500 clamp(34px,4vw,48px)/1 "Cormorant Garamond",serif;color:#fff}
+.stats span{color:#bdb8b0;font-size:15px}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,88px);align-items:center}
+.about .pics{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.about .pics img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.about .pics img:first-child{object-position:50% 20%}
+.about .pics img:last-child{margin-top:56px}
+.about h2{margin-bottom:22px}
+.about p{color:var(--soft);font-size:17px;max-width:36em}
+.sign{font:italic 500 26px/1.2 "Cormorant Garamond",serif;color:var(--ink)!important}
+/* two ceremonies */
+.two{background:#f6f4f1}
+.two .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:36px}
+.two .head p{color:var(--soft);max-width:30em;margin:0}
+.cer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,36px)}
+.cer a{display:block;text-decoration:none;position:relative;overflow:hidden;color:#fff;background:#000}
+.cer img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .8s,opacity .4s}
+.cer a:hover img{transform:scale(1.03);opacity:.9}
+.cer .cap{position:absolute;left:0;right:0;bottom:0;padding:60px 24px 22px;background:linear-gradient(to top,rgba(0,0,0,.7),transparent)}
+.cer h3{font-size:clamp(28px,3vw,38px)}
+.cer .cap span{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+/* album */
+.album .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:32px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{min-height:44px;padding:0 18px;border:1px solid var(--line);background:#fff;font:500 12px Jost;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{columns:3 260px;column-gap:14px}
+.grid button{display:block;width:100%;margin:0 0 14px;padding:0;border:0;background:#eee;cursor:zoom-in;break-inside:avoid}
+.grid img{width:100%;height:auto}
+/* review */
+.review{background:var(--black);color:#fff;text-align:center}
+.review blockquote{margin:0 auto;max-width:900px}
+.review q{display:block;font:italic 500 clamp(36px,5.6vw,72px)/1.1 "Cormorant Garamond",serif;quotes:"\201C" "\201D"}
+.review cite{display:block;margin-top:22px;font-style:normal;color:#bdb8b0;letter-spacing:.06em}
+.review .src{margin:28px auto 0;max-width:34em;color:#8f8a82;font-size:14px}
+/* booking */
+.book{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(28px,6vw,88px);align-items:start}
+.book aside h2{margin-bottom:18px}
+.book aside p{color:var(--soft)}
+.open{border-top:1px solid var(--line);margin-top:28px}
+.open div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.open b{font-weight:500;white-space:nowrap}
+.open span{color:var(--gold);text-align:right}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 20px;padding:clamp(20px,3vw,40px);border:1px solid var(--line)}
+.f{display:grid;gap:6px}
+.f.full{grid-column:1/-1}
+label{font-size:14px;color:var(--soft)}
+input,select,textarea{font:16px Jost,sans-serif;color:var(--ink);background:#fff;border:0;border-bottom:1px solid #bdb8b0;padding:10px 2px;width:100%;border-radius:0}
+textarea{min-height:110px;resize:vertical;border:1px solid #bdb8b0;padding:10px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink)}
+form .btn{grid-column:1/-1;justify-self:start}
+.note{grid-column:1/-1;font-size:13px;color:var(--soft);margin:0}
+.thanks{display:none;grid-column:1/-1;padding:18px;background:#f6f4f1;border-left:2px solid var(--gold)}
+/* feature */
+.feature{position:relative;min-height:min(92svh,900px);display:grid;align-items:end;color:#fff;background:var(--black);overflow:hidden}
+.feature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.feature::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.65),transparent 50%)}
+.feature .in{position:relative;z-index:1;padding:0 max(5vw,16px) clamp(36px,7vh,72px);max-width:760px}
+.feature h2{margin-bottom:10px}
+.feature p{opacity:.9;margin:0}
+.reach{margin-top:26px;display:grid;gap:10px}
+.reach a{text-decoration:none;display:flex;gap:12px;align-items:baseline}
+.reach a:hover{color:var(--gold)}
+.reach small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);min-width:6.5em}
+.wa{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:transform .2s}
+.wa:hover{transform:scale(1.06)}
+.wa svg{width:30px;height:30px;fill:#fff}
+/* footer */
+footer{background:var(--black);color:#d8d3cb;padding:56px max(5vw,16px) 32px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:32px}
+footer .logo{color:#fff;font-size:30px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+footer h4{margin:0 0 14px;font:500 12px Jost;letter-spacing:.16em;text-transform:uppercase;color:#8f8a82}
+.legal{max-width:1240px;margin:40px auto 0;padding-top:20px;border-top:1px solid #2a2a2a;font-size:13px;color:#8f8a82}
+/* lightbox */
+dialog{border:0;padding:0;background:rgba(10,10,10,.96);width:100vw;height:100svh;max-width:none;max-height:none;color:#fff}
+dialog[open]{display:grid;place-items:center}
+dialog img{max-height:88svh;max-width:92vw;object-fit:contain}
+dialog button{position:absolute;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;width:48px;height:48px;font:22px Jost;cursor:pointer}
+.x{top:16px;right:16px}.pv{left:16px;top:50%}.nx{right:16px;top:50%}
+@media(max-width:760px){
+.about,.book{grid-template-columns:minmax(0,1fr)}
+.about .pics{order:-1}
+form{grid-template-columns:minmax(0,1fr)}
+footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+footer .wrap>div:first-child{grid-column:1/-1}
+}
+@media(max-width:520px){
+.cer{grid-template-columns:minmax(0,1fr)}
+.hero img{object-position:68% 30%}
+}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <a class="logo" href="#home">TheWeddingHub<span>.</span>Ng</a>
+  <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li>
+        <button class="sub" aria-haspopup="true">Galleries</button>
+        <div class="drop">
+          <a href="#album" data-f="white">Weddings</a>
+          <a href="#album" data-f="trad">Traditional engagements</a>
+          <a href="#album" data-f="pre">Pre-wedding shoots</a>
+          <a href="#booking">Films (on request)</a>
+        </div>
+      </li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a class="cta" href="#booking">Check availability</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <img src="images/recessional.jpg" alt="Bride beaming as she walks back down the aisle hand in hand with her groom" fetchpriority="high">
+  <div class="in">
+    <h1>From the vows to a vision</h1>
+    <p>“Do everything in love.”</p>
+    <div class="row">
+      <a class="btn light" href="#booking">Check your date</a>
+    </div>
+  </div>
+</section>
+
+<section class="stats" aria-label="At a glance">
+  <ul>
+    <li><b>30</b><span>weddings captured</span></li>
+    <li><b>50+</b><span>five-star reviews from couples</span></li>
+    <li><b>Lagos</b><span>based, and happy to travel</span></li>
+    <li><b>Photo + film</b><span>video available on request</span></li>
+  </ul>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <div class="pics">
+      <img src="images/eddie.jpg" alt="Eddie, the photographer behind TheWeddingHub.Ng" loading="lazy">
+      <img src="images/bride-veil.jpg" alt="Bride in a lace veil with her eyes closed" loading="lazy">
+    </div>
+    <div>
+      <h2>Behind the lens</h2>
+      <p>Hi, I'm Eddie, the photographer behind TheWeddingHub.Ng. We're based in Lagos, Nigeria, and our work is calm, classic portraits and the loud, joyful moments in between: the gele being tied, the hand kiss, the shout as you walk back down the aisle.</p>
+      <p>A Nigerian wedding is more than one day. We are with you for the traditional engagement and the white wedding, so both chapters of your story look like they belong in the same album.</p>
+      <p class="sign">See you on your wedding day,<br>Eddie</p>
+      <a class="btn" href="#booking">Check availability</a>
+    </div>
+  </div>
+</section>
+
+<section class="band two" aria-labelledby="twoH">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="twoH">Two ceremonies, one story</h2>
+      <p>Whether you're planning the trad, the white wedding or both, every part of your celebration gets the same care.</p>
+    </div>
+    <div class="cer">
+      <a href="#album" data-f="trad">
+        <img src="images/trad-couple-palms.jpg" alt="Couple in matching burgundy aso-oke holding hands under palm leaves" loading="lazy">
+        <div class="cap"><span>Gallery</span><h3>Traditional engagements</h3></div>
+      </a>
+      <a href="#album" data-f="white">
+        <img src="images/holding-hands.jpg" alt="Bride in a lace ball gown holding hands with her groom in a white tuxedo" loading="lazy">
+        <div class="cap"><span>Gallery</span><h3>White weddings</h3></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="band album" id="album" aria-labelledby="albumH">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="albumH">Portfolio</h2>
+      <div class="filters" role="group" aria-label="Filter photos">
+        <button data-f="all" aria-pressed="true">All</button>
+        <button data-f="white" aria-pressed="false">White weddings</button>
+        <button data-f="trad" aria-pressed="false">Traditional</button>
+        <button data-f="pre" aria-pressed="false">Pre-wedding</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="feature" aria-labelledby="featH">
+  <img src="images/first-dance.jpg" alt="Bride and groom kissing during their first dance as sparks and smoke fill the stage" loading="lazy">
+  <div class="in">
+    <h2 id="featH">Every moment, through to the last dance</h2>
+    <p>From the first look to the sparks on the dance floor, we stay until the party's done.</p>
+  </div>
+</section>
+
+<section class="band review" id="reviews">
+  <blockquote>
+    <q>Wow, the pictures are sooo beautiful</q>
+    <cite>A recent bride, on opening her wedding gallery</cite>
+  </blockquote>
+  <p class="src">Sent to us on WhatsApp the day her gallery arrived.</p>
+</section>
+
+<section class="band" id="booking">
+  <div class="wrap book">
+    <aside>
+      <h2>Check your date</h2>
+      <p>Tell us about your wedding and we'll reply within 24 hours with availability and our packages. We only take a limited number of weddings each month so every couple gets our full attention.</p>
+      <div class="open">
+        <div><b>Lagos weddings</b><span>Now booking</span></div>
+        <div><b>Destination weddings</b><span>Now booking</span></div>
+        <div><b>Wedding films</b><span>On request</span></div>
+      </div>
+      <div class="reach">
+        <a href="https://wa.me/2349071817108" target="_blank" rel="noopener"><small>WhatsApp</small>0907 181 7108</a>
+        <a href="mailto:booktheweddinghub@gmail.com"><small>Email</small>booktheweddinghub@gmail.com</a>
+        <a href="https://www.instagram.com/theweddinghub.ng/" target="_blank" rel="noopener"><small>Instagram</small>@theweddinghub.ng</a>
+      </div>
+    </aside>
+    <form id="form" novalidate>
+      <div class="f"><label for="n1">Your name *</label><input id="n1" name="name" required autocomplete="name"></div>
+      <div class="f"><label for="n2">Partner's name</label><input id="n2" name="partner"></div>
+      <div class="f"><label for="em">Email *</label><input id="em" name="email" type="email" required autocomplete="email"></div>
+      <div class="f"><label for="wa">WhatsApp number *</label><input id="wa" name="whatsapp" type="tel" required autocomplete="tel" placeholder="+234"></div>
+      <div class="f"><label for="dt">Wedding date *</label><input id="dt" name="date" type="date" required></div>
+      <div class="f"><label for="ty">What are we photographing?</label>
+        <select id="ty" name="type"><option>Traditional + white wedding</option><option>Traditional engagement only</option><option>White wedding only</option><option>Pre-wedding shoot</option></select></div>
+      <div class="f"><label for="vn">Venue or city</label><input id="vn" name="venue"></div>
+      <div class="f"><label for="gs">Number of guests</label><select id="gs" name="guests"><option>Under 100</option><option>100 – 300</option><option>300 – 600</option><option>600+</option></select></div>
+      <div class="f"><label for="vd">Would you like video too?</label><select id="vd" name="video"><option>Photos only</option><option>Photos + video</option><option>Not sure yet</option></select></div>
+      <div class="f"><label for="hr">How did you hear about us?</label><select id="hr" name="heard"><option>Instagram</option><option>A friend or family member</option><option>A wedding vendor</option><option>Google</option><option>Other</option></select></div>
+      <div class="f full"><label for="ig">Your Instagram handles</label><input id="ig" name="instagram" placeholder="@"></div>
+      <div class="f full"><label for="vs">Tell us about your day</label><textarea id="vs" name="vision"></textarea></div>
+      <button class="btn solid" type="submit">Send on WhatsApp</button>
+      <p class="note">This opens WhatsApp with your details already filled in. Just tap send and we'll reply within 24 hours.</p>
+      <div class="thanks" id="thanks" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#home">TheWeddingHub<span>.</span>Ng</a>
+      <p style="margin-top:14px">Wedding and engagement photography<br>Lagos, Nigeria · available worldwide</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul><li><a href="#about">About</a></li><li><a href="#album">Portfolio</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#booking">Check availability</a></li></ul>
+    </div>
+    <div>
+      <h4>Galleries</h4>
+      <ul><li><a href="#album" data-f="white">White weddings</a></li><li><a href="#album" data-f="trad">Traditional engagements</a></li><li><a href="#album" data-f="pre">Pre-wedding shoots</a></li><li><a href="#booking">Films on request</a></li></ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul><li><a href="https://wa.me/2349071817108" target="_blank" rel="noopener">WhatsApp 0907 181 7108</a></li><li><a href="mailto:booktheweddinghub@gmail.com">booktheweddinghub@gmail.com</a></li><li><a href="https://www.instagram.com/theweddinghub.ng/" target="_blank" rel="noopener">Instagram @theweddinghub.ng</a></li></ul>
+    </div>
+  </div>
+  <p class="legal">© 2026 TheWeddingHub.Ng. All photographs by TheWeddingHub.Ng.</p>
+</footer>
+
+<a class="wa" href="https://wa.me/2349071817108?text=Hi%20TheWeddingHub.Ng%2C%20I%27d%20like%20to%20check%20if%20you%27re%20available%20for%20my%20wedding." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.9 13.9 0 0 0 5.3 4.7c2 .8 2.7.9 3.7.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.8L.1 24l6.3-1.7A11.8 11.8 0 0 0 23.8 12a11.7 11.7 0 0 0-3.4-8.4z"/></svg></a>
+
+<dialog id="lb" aria-label="Photo viewer">
+  <img id="lbImg" alt="">
+  <button class="x" id="lbX" aria-label="Close">×</button>
+  <button class="pv" id="lbP" aria-label="Previous photo">‹</button>
+  <button class="nx" id="lbN" aria-label="Next photo">›</button>
+</dialog>
+
+<script>
+{
+const photos=[
+  ['lace-couple-full','white','Bride in an off-shoulder lace gown with her groom standing behind her'],
+  ['igbo-couple-laugh','trad','Laughing couple in matching antelope-print Igbo attire with coral beads'],
+  ['prewed-black-portrait','pre','Couple in black velvet and a black tuxedo against a brown backdrop'],
+  ['trad-entrance','trad','Bride in blue aso-oke dancing in through a line of cheering guests'],
+  ['first-dance','white','Bride and groom kissing during their first dance as sparks fill the stage'],
+  ['bridal-party','white','Bride and groom with their bridal party on a staircase'],
+  ['trad-couple-blue','trad','Couple in matching sky-blue agbada and iro and buba'],
+  ['bride-beaded-smile','white','Smiling bride in a beaded mermaid gown with a ruffled train'],
+  ['prewed-black-laugh','pre','Bride-to-be laughing as she wraps her arms around her fiancé'],
+  ['trad-couple-stage','trad','Couple in burgundy aso-oke posing on a stage under coloured lights'],
+  ['couple-grey-suit','white','Bride touching the chin of her groom in a grey suit and sunglasses'],
+  ['igbo-couple-portrait','trad','Groom in a red okpu and coral beads with his bride behind him'],
+  ['bride-morning','white','Bride in white satin and heart-shaped sunglasses on the morning of her wedding'],
+  ['trad-couple-seated','trad','Bride in blue aso-oke laughing with her seated groom'],
+  ['lace-couple-embrace','white','Groom resting his head on his bride\'s shoulder'],
+  ['prewed-sofa','pre','Couple in black and navy posing by a white sofa'],
+  ['bride-beaded-gaze','white','Bride in a beaded gown looking up, touching her earring'],
+  ['trad-couple-lobby','trad','Couple in burgundy aso-oke walking hand in hand through a hotel lobby'],
+  ['couple-formal','white','Bride and groom standing together in front of a ribbed stone wall'],
+  ['trad-bride-fan','trad','Bride in burgundy holding a beaded fan between red curtains'],
+  ['hand-kiss','white','Groom kissing the bride\'s hand'],
+  ['trad-makeup','trad','Bride smiling as her makeup is finished'],
+  ['forehead-kiss','white','Groom kissing the bride on the forehead'],
+  ['trad-couple-pool','trad','Couple in aso-oke by the pool'],
+  ['bride-bouquet','white','Bride smiling with a bouquet of white lilies'],
+  ['groom-jacket','white','Groom adjusting his white tuxedo jacket'],
+  ['trad-bride-lamp','trad','Bride in a beaded burgundy outfit beside a lamp'],
+  ['bride-looks-up','white','Bride looking up at her groom'],
+  ['bride-under-veil','white','Laughing bride under her veil'],
+  ['groom-rooftop','white','Groom leaning on a rooftop post'],
+  ['bride-portrait','white','Bride portrait in a high-neck lace gown'],
+  ['trad-bride-portrait','trad','Bride portrait in a burgundy gele']
+];
+const grid=document.getElementById('grid');
+let shown=[];
+const render=f=>{
+  shown=photos.filter(p=>f==='all'||p[1]===f);
+  const dims={'bride-portrait':[933,1400],'first-dance':[2000,1600]};
+  grid.innerHTML=shown.map((p,i)=>{const [w,h]=dims[p[0]]||[1120,1400];return `<button data-i="${i}" aria-label="Open photo: ${p[2]}"><img src="images/${p[0]}.jpg" alt="${p[2]}" loading="lazy" width="${w}" height="${h}"></button>`}).join('');
+  document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
+};
+render('all');
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>render(b.dataset.f)));
+document.querySelectorAll('a[data-f]').forEach(a=>a.addEventListener('click',()=>{render(a.dataset.f);closeNav()}));
+
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg');
+let cur=0;
+const show=i=>{cur=(i+shown.length)%shown.length;lbImg.src=`images/${shown[cur][0]}.jpg`;lbImg.alt=shown[cur][2]};
+grid.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(+b.dataset.i);lb.showModal()});
+document.getElementById('lbX').onclick=()=>lb.close();
+document.getElementById('lbP').onclick=()=>show(cur-1);
+document.getElementById('lbN').onclick=()=>show(cur+1);
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+
+const header=document.getElementById('top'),nav=document.getElementById('nav'),menuBtn=document.getElementById('menuBtn');
+const onScroll=()=>header.classList.toggle('solid',scrollY>window.innerHeight*0.6);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const closeNav=()=>{nav.classList.remove('open');header.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')};
+menuBtn.addEventListener('click',()=>{const o=nav.classList.toggle('open');header.classList.toggle('open',o);menuBtn.setAttribute('aria-expanded',o)});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeNav));
+
+const form=document.getElementById('form'),thanks=document.getElementById('thanks');
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const bad=[...form.querySelectorAll('[required]')].find(x=>!x.value.trim()||(x.type==='email'&&!x.checkValidity()));
+  if(bad){bad.focus();thanks.style.display='block';thanks.textContent='Please fill in your name, email, WhatsApp number and wedding date.';return}
+  const v=id=>document.getElementById(id).value.trim();
+  const d=new Date(v('dt')+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  const opt=(label,id)=>v(id)?label+v(id):null;
+  const lines=[
+    'Hi TheWeddingHub.Ng! I would like to check your availability.','',
+    'Name: '+v('n1')+(v('n2')?' & '+v('n2'):''),
+    'Wedding date: '+d,
+    'Coverage: '+v('ty'),
+    opt('Venue/city: ','vn'),
+    'Guests: '+v('gs'),
+    'Video: '+v('vd'),
+    'Email: '+v('em'),
+    'WhatsApp: '+v('wa'),
+    opt('Instagram: ','ig'),
+    'Heard about you via: '+v('hr'),
+    opt('\nAbout our day: ','vs')
+  ].filter(x=>x!==null);
+  const url='https://wa.me/2349071817108?text='+encodeURIComponent(lines.join('\n'));
+  window.open(url,'_blank','noopener');
+  thanks.style.display='block';
+  thanks.innerHTML='';
+  thanks.append(`Thank you, ${v('n1').split(' ')[0]}! WhatsApp should now be open with your details filled in. Just tap send. If it didn't open, `);
+  const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent='tap here to open WhatsApp';
+  thanks.append(a,'.');
+});
+}
+</script>
+</body>
+</html>
