@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check your date | TheWeddingHub.Ng</title>
+<meta name="description" content="Check if TheWeddingHub.Ng is free for your wedding date. Lagos wedding and traditional engagement photography, available to travel.">
+<meta property="og:title" content="Check your date | TheWeddingHub.Ng">
+<meta property="og:description" content="Lagos wedding and traditional engagement photography. Tell us about your day and we'll reply on WhatsApp within 24 hours.">
+<meta property="og:image" content="https://theweddinghub.ng/images/recessional.jpg">
+<meta property="og:url" content="https://theweddinghub.ng/book/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Instagram link-in-bio page: phone first, the form before anything else */
+:root{color-scheme:light;--ink:#111;--soft:#5c5a57;--line:#e6e2dc;--gold:#a8844e;--black:#0c0c0c;--warm:#f6f4f1}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0 0 1em}
+.col{max-width:640px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:1px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;font:500 13px/1 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;width:100%}
+.btn:hover{background:#000}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+/* top */
+.top{position:relative;height:min(46svh,420px);min-height:300px;color:#fff;display:grid;align-items:end;background:var(--black);overflow:hidden}
+.top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 28%}
+.top::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,.1) 60%,rgba(0,0,0,.35))}
+.top .logo{position:absolute;top:16px;left:20px;z-index:1;font:600 22px/1 "Cormorant Garamond",serif;text-decoration:none}
+.top .logo span{color:var(--gold)}
+.top .col{position:relative;z-index:1;width:100%;padding-bottom:24px}
+.top h1{font-size:clamp(38px,9vw,54px);margin-bottom:6px}
+.top p{margin:0;opacity:.92}
+/* form */
+.formwrap{padding:28px 0 8px}
+.trust{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--soft);margin-bottom:22px}
+.trust b{color:var(--ink);font-weight:500}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 18px}
+.f{display:grid;gap:4px}
+.full{grid-column:1/-1}
+label{font-size:14px;color:var(--soft)}
+input,select,textarea{font:16px Jost,sans-serif;color:var(--ink);background:#fff;border:0;border-bottom:1px solid #bdb8b0;padding:10px 2px;width:100%;border-radius:0}
+textarea{min-height:96px;resize:vertical;border:1px solid #bdb8b0;padding:10px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink)}
+.note{font-size:13px;color:var(--soft);margin:0}
+.thanks{display:none;padding:16px;background:var(--warm);border-left:2px solid var(--gold)}
+/* review */
+.review{background:var(--black);color:#fff;text-align:center;padding:56px 20px;margin-top:40px}
+.review q{display:block;font:italic 500 clamp(32px,8vw,48px)/1.12 "Cormorant Garamond",serif;quotes:"\201C" "\201D"}
+.review cite{display:block;margin-top:14px;font-style:normal;color:#bdb8b0;font-size:15px}
+.stats{list-style:none;margin:28px auto 0;padding:0;max-width:640px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:1px solid #2a2a2a;padding-top:24px}
+.stats b{display:block;font:500 clamp(28px,7vw,40px)/1 "Cormorant Garamond",serif}
+.stats span{font-size:13px;color:#bdb8b0}
+/* slideshow */
+.work{padding:48px 0 8px}
+.work .col{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px}
+.work h2{font-size:34px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:44px;height:44px;border:1px solid var(--line);background:#fff;font:20px Jost;cursor:pointer;color:var(--ink)}
+.slides{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px;scrollbar-width:none;max-width:1100px;margin:0 auto}
+.slides::-webkit-scrollbar{display:none}
+.slides img{flex:0 0 78%;max-width:380px;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:center;background:#eee}
+.hint{font-size:13px;color:var(--soft);text-align:center;margin:12px 0 0}
+/* story */
+.story{padding:48px 20px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:start}
+.story img{width:120px;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
+.story h2{font-size:30px;margin-bottom:10px}
+.story p{color:var(--soft)}
+.again{background:var(--warm);padding:40px 0;text-align:center}
+.again h2{font-size:32px;margin-bottom:16px}
+.again .btn{max-width:360px}
+footer{background:var(--black);color:#bdb8b0;padding:28px 20px 90px;text-align:center;font-size:14px}
+footer a{color:#fff}
+footer p{margin:6px 0}
+.legal{font-size:12px;color:#8f8a82;margin-top:14px!important}
+.wa{position:fixed;right:16px;bottom:16px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.wa svg{width:30px;height:30px;fill:#fff}
+@media(max-width:420px){form{grid-template-columns:minmax(0,1fr)}.story{grid-template-columns:96px minmax(0,1fr)}.story img{width:96px}}
+@media(min-width:700px){.slides img{flex-basis:340px}}
+</style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1643686063566801');
+fbq('track', 'PageView');
+fbq('track', 'ViewContent', {content_name:'Check your date page'});
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1643686063566801&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+
+<section class="top">
+  <img src="../images/recessional.jpg" alt="Bride beaming as she walks back down the aisle hand in hand with her groom" fetchpriority="high">
+  <a class="logo" href="../">TheWeddingHub<span>.</span>Ng</a>
+  <div class="col">
+    <h1>Check your date</h1>
+    <p>Tell us about your wedding. We'll reply on WhatsApp within 24 hours.</p>
+  </div>
+</section>
+
+<main>
+<section class="formwrap" id="form-top">
+  <div class="col">
+    <div class="trust"><span><b>30</b> weddings</span><span><b>50+</b> five-star reviews</span><span>Lagos based, happy to travel</span></div>
+    <form id="form" novalidate>
+      <div class="f"><label for="n1">Your name *</label><input id="n1" required autocomplete="name"></div>
+      <div class="f"><label for="n2">Partner's name</label><input id="n2"></div>
+      <div class="f"><label for="dt">Wedding date *</label><input id="dt" type="date" required></div>
+      <div class="f"><label for="ty">What are we photographing?</label>
+        <select id="ty"><option>Traditional + white wedding</option><option>Traditional engagement only</option><option>White wedding only</option><option>Pre-wedding shoot</option></select></div>
+      <div class="f"><label for="vn">Venue or city</label><input id="vn" placeholder="e.g. Lekki, Lagos"></div>
+      <div class="f"><label for="gs">Number of guests</label><select id="gs"><option>Under 100</option><option>100 – 300</option><option>300 – 600</option><option>600+</option></select></div>
+      <div class="f"><label for="vd">Video too?</label><select id="vd"><option>Photos only</option><option>Photos + video</option><option>Not sure yet</option></select></div>
+      <div class="f"><label for="ig">Your Instagram handle</label><input id="ig" placeholder="@" autocapitalize="off"></div>
+      <div class="f full"><label for="vs">Anything else about your day?</label><textarea id="vs"></textarea></div>
+      <div class="full"><button class="btn" type="submit">Send on WhatsApp</button></div>
+      <p class="note full">This opens WhatsApp with your details filled in. Just tap send.</p>
+      <div class="thanks full" id="thanks" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<section class="review" aria-label="What couples say">
+  <q>Wow, the pictures are sooo beautiful</q>
+  <cite>A recent bride, on opening her wedding gallery</cite>
+  <ul class="stats">
+    <li><b>30</b><span>weddings captured</span></li>
+    <li><b>50+</b><span>five-star reviews</span></li>
+    <li><b>Lagos</b><span>& anywhere you marry</span></li>
+  </ul>
+</section>
+
+<section class="work" aria-labelledby="workH">
+  <div class="col">
+    <h2 id="workH">Recent work</h2>
+    <div class="arrows"><button id="prev" aria-label="Previous photo">‹</button><button id="next" aria-label="Next photo">›</button></div>
+  </div>
+  <div class="slides" id="slides" tabindex="0" aria-label="Photo slideshow">
+    <img src="../images/lace-couple-full.jpg" alt="Bride in an off-shoulder lace gown with her groom standing behind her" loading="lazy">
+    <img src="../images/trad-entrance.jpg" alt="Bride in blue aso-oke dancing in through cheering guests" loading="lazy">
+    <img src="../images/igbo-couple-laugh.jpg" alt="Laughing couple in matching antelope-print Igbo attire" loading="lazy">
+    <img src="../images/first-dance.jpg" alt="Couple kissing during their first dance as sparks fill the stage" loading="lazy">
+    <img src="../images/bridal-party.jpg" alt="Bride and groom with their bridal party on a staircase" loading="lazy">
+    <img src="../images/trad-couple-blue.jpg" alt="Couple in matching sky-blue agbada and iro and buba" loading="lazy">
+    <img src="../images/bride-beaded-smile.jpg" alt="Smiling bride in a beaded mermaid gown" loading="lazy">
+    <img src="../images/prewed-black-portrait.jpg" alt="Couple in black velvet and a black tuxedo" loading="lazy">
+    <img src="../images/couple-grey-suit.jpg" alt="Bride touching the chin of her groom in a grey suit" loading="lazy">
+    <img src="../images/trad-couple-seated.jpg" alt="Bride in blue aso-oke laughing with her seated groom" loading="lazy">
+    <img src="../images/hand-kiss.jpg" alt="Groom kissing the bride's hand" loading="lazy">
+    <img src="../images/trad-couple-stage.jpg" alt="Couple in burgundy aso-oke under stage lights" loading="lazy">
+  </div>
+  <p class="hint">Swipe for more · <a href="../#album">see the full portfolio</a></p>
+</section>
+
+<section class="col story" aria-labelledby="storyH">
+  <img src="../images/eddie.jpg" alt="Eddie, the photographer behind TheWeddingHub.Ng" loading="lazy">
+  <div>
+    <h2 id="storyH">Hi, I'm Eddie</h2>
+    <p>I'm the photographer behind TheWeddingHub.Ng. I photograph traditional engagements and white weddings in Lagos and wherever you say "I do", so both chapters of your story belong in the same album.</p>
+    <p>“Do everything in love.”</p>
+  </div>
+</section>
+
+<section class="again">
+  <div class="col">
+    <h2>Is your date still free?</h2>
+    <a class="btn" href="#form-top">Check my date</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p><a href="../">theweddinghub.ng</a></p>
+  <p><a href="https://wa.me/2349071817108" target="_blank" rel="noopener">WhatsApp 0907 181 7108</a> · <a href="mailto:booktheweddinghub@gmail.com">booktheweddinghub@gmail.com</a></p>
+  <p><a href="https://www.instagram.com/theweddinghub.ng/" target="_blank" rel="noopener">@theweddinghub.ng</a></p>
+  <p class="legal">© 2026 TheWeddingHub.Ng. This page uses the Meta Pixel to count visits and enquiries so we can measure our adverts.</p>
+</footer>
+
+<a class="wa" href="https://wa.me/2349071817108?text=Hi%20TheWeddingHub.Ng%2C%20I%27d%20like%20to%20check%20if%20you%27re%20available%20for%20my%20wedding." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.9 13.9 0 0 0 5.3 4.7c2 .8 2.7.9 3.7.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.8L.1 24l6.3-1.7A11.8 11.8 0 0 0 23.8 12a11.7 11.7 0 0 0-3.4-8.4z"/></svg></a>
+
+<script>
+{
+const track=(ev,data)=>{if(window.fbq)fbq('track',ev,data)};
+document.querySelectorAll('a[href*="wa.me"],a[href^="mailto:"]').forEach(a=>a.addEventListener('click',()=>track('Contact',{method:a.href.startsWith('mailto')?'email':'whatsapp',page:'book'})));
+
+const slides=document.getElementById('slides');
+const step=d=>{const w=slides.querySelector('img').getBoundingClientRect().width+10;slides.scrollBy({left:d*w,behavior:'smooth'})};
+document.getElementById('prev').onclick=()=>step(-1);
+document.getElementById('next').onclick=()=>step(1);
+
+const form=document.getElementById('form'),thanks=document.getElementById('thanks');
+const v=id=>document.getElementById(id).value.trim();
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const bad=[...form.querySelectorAll('[required]')].find(x=>!x.value.trim());
+  thanks.style.display='block';
+  if(bad){bad.focus();thanks.textContent='Please add your name and wedding date.';return}
+  const d=new Date(v('dt')+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  const opt=(label,id)=>v(id)?label+v(id):null;
+  const lines=[
+    'Hi TheWeddingHub.Ng! I found you on Instagram and would like to check your availability.','',
+    'Name: '+v('n1')+(v('n2')?' & '+v('n2'):''),
+    'Wedding date: '+d,
+    'Coverage: '+v('ty'),
+    opt('Venue/city: ','vn'),
+    'Guests: '+v('gs'),
+    'Video: '+v('vd'),
+    opt('Instagram: ','ig'),
+    opt('\nAbout our day: ','vs')
+  ].filter(x=>x!==null);
+  const url='https://wa.me/2349071817108?text='+encodeURIComponent(lines.join('\n'));
+  track('Lead',{content_name:'Check your date page',coverage:v('ty'),video:v('vd')});
+  window.open(url,'_blank','noopener');
+  thanks.innerHTML='';
+  thanks.append(`Thank you, ${v('n1').split(' ')[0]}! WhatsApp should now be open with your details filled in. Just tap send. If it didn't open, `);
+  const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent='tap here to open WhatsApp';
+  thanks.append(a,'.');
+});
+}
+</script>
+</body>
+</html>
