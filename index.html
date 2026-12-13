@@ -162,6 +162,23 @@ footer .wrap>div:first-child{grid-column:1/-1}
 .hero img{object-position:68% 30%}
 }
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1643686063566801');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1643686063566801&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 
@@ -329,7 +346,7 @@ footer .wrap>div:first-child{grid-column:1/-1}
       <ul><li><a href="https://wa.me/2349071817108" target="_blank" rel="noopener">WhatsApp 0907 181 7108</a></li><li><a href="mailto:booktheweddinghub@gmail.com">booktheweddinghub@gmail.com</a></li><li><a href="https://www.instagram.com/theweddinghub.ng/" target="_blank" rel="noopener">Instagram @theweddinghub.ng</a></li></ul>
     </div>
   </div>
-  <p class="legal">© 2026 TheWeddingHub.Ng. All photographs by TheWeddingHub.Ng.</p>
+  <p class="legal">© 2026 TheWeddingHub.Ng. All photographs by TheWeddingHub.Ng.<br>This site uses the Meta Pixel to count visits and enquiries so we can measure our adverts.</p>
 </footer>
 
 <a class="wa" href="https://wa.me/2349071817108?text=Hi%20TheWeddingHub.Ng%2C%20I%27d%20like%20to%20check%20if%20you%27re%20available%20for%20my%20wedding." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.9 13.9 0 0 0 5.3 4.7c2 .8 2.7.9 3.7.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.8L.1 24l6.3-1.7A11.8 11.8 0 0 0 23.8 12a11.7 11.7 0 0 0-3.4-8.4z"/></svg></a>
@@ -406,6 +423,9 @@ const closeNav=()=>{nav.classList.remove('open');header.classList.remove('open')
 menuBtn.addEventListener('click',()=>{const o=nav.classList.toggle('open');header.classList.toggle('open',o);menuBtn.setAttribute('aria-expanded',o)});
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeNav));
 
+const track=(ev,data)=>{if(window.fbq)fbq('track',ev,data)};
+document.querySelectorAll('a[href*="wa.me"],a[href^="mailto:"]').forEach(a=>a.addEventListener('click',()=>track('Contact',{method:a.href.startsWith('mailto')?'email':'whatsapp'})));
+
 const form=document.getElementById('form'),thanks=document.getElementById('thanks');
 form.addEventListener('submit',e=>{
   e.preventDefault();
@@ -429,6 +449,7 @@ form.addEventListener('submit',e=>{
     opt('\nAbout our day: ','vs')
   ].filter(x=>x!==null);
   const url='https://wa.me/2349071817108?text='+encodeURIComponent(lines.join('\n'));
+  track('Lead',{content_name:'Check your date form',coverage:v('ty'),video:v('vd')});
   window.open(url,'_blank','noopener');
   thanks.style.display='block';
   thanks.innerHTML='';
