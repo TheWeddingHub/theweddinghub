@@ -197,6 +197,18 @@ src="https://www.facebook.com/tr?id=1643686063566801&ev=PageView&noscript=1"
 <script>
 {
 const track=(ev,data)=>{if(window.fbq)fbq('track',ev,data)};
+// Ad label: ads link here with ?utm_medium=paid&utm_campaign={{campaign.name}}&utm_content={{ad.name}}; remembered for 30 days
+const adRef=(()=>{
+  const q=new URLSearchParams(location.search);
+  if(q.get('utm_medium')==='paid'){
+    const s={campaign:q.get('utm_campaign')||'',ad:q.get('utm_content')||'',t:Date.now()};
+    try{localStorage.setItem('twh_ad',JSON.stringify(s))}catch(e){}
+    return s;
+  }
+  try{const s=JSON.parse(localStorage.getItem('twh_ad'));if(s&&Date.now()-s.t<30*864e5)return s}catch(e){}
+  return null;
+})();
+const adLine=adRef?'Ref: ad'+(adRef.ad?' – '+adRef.ad:'')+(adRef.campaign?' ('+adRef.campaign+')':''):null;
 document.querySelectorAll('a[href*="wa.me"],a[href^="mailto:"]').forEach(a=>a.addEventListener('click',()=>track('Contact',{method:a.href.startsWith('mailto')?'email':'whatsapp',page:'book'})));
 
 const slides=document.getElementById('slides');
@@ -214,7 +226,7 @@ form.addEventListener('submit',e=>{
   const d=new Date(v('dt')+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
   const opt=(label,id)=>v(id)?label+v(id):null;
   const lines=[
-    'Hi TheWeddingHub.Ng! I found you on Instagram and would like to check your availability.','',
+    (adRef?'Hi TheWeddingHub.Ng! I saw your ad and would like to check your availability.':'Hi TheWeddingHub.Ng! I found you on Instagram and would like to check your availability.'),'',
     'Name: '+v('n1')+(v('n2')?' & '+v('n2'):''),
     'Wedding date: '+d,
     'Coverage: '+v('ty'),
@@ -222,10 +234,11 @@ form.addEventListener('submit',e=>{
     'Guests: '+v('gs'),
     'Video: '+v('vd'),
     opt('Instagram: ','ig'),
-    opt('\nAbout our day: ','vs')
-  ].filter(x=>x!==null);
+    opt('\nAbout our day: ','vs'),
+    adLine&&'\n'+adLine
+  ].filter(x=>x!==null&&x!==false);
   const url='https://wa.me/2349071817108?text='+encodeURIComponent(lines.join('\n'));
-  track('Lead',{content_name:'Check your date page',coverage:v('ty'),video:v('vd')});
+  track('Lead',{content_name:'Check your date page',coverage:v('ty'),video:v('vd'),source:adRef?'ad':'organic',ad_name:adRef?adRef.ad:''});
   window.open(url,'_blank','noopener');
   thanks.innerHTML='';
   thanks.append(`Thank you, ${v('n1').split(' ')[0]}! WhatsApp should now be open with your details filled in. Just tap send. If it didn't open, `);

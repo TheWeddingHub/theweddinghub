@@ -431,6 +431,18 @@ menuBtn.addEventListener('click',()=>{const o=nav.classList.toggle('open');heade
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeNav));
 
 const track=(ev,data)=>{if(window.fbq)fbq('track',ev,data)};
+// Ad label: ads link here with ?utm_medium=paid&utm_campaign={{campaign.name}}&utm_content={{ad.name}}; remembered for 30 days
+const adRef=(()=>{
+  const q=new URLSearchParams(location.search);
+  if(q.get('utm_medium')==='paid'){
+    const s={campaign:q.get('utm_campaign')||'',ad:q.get('utm_content')||'',t:Date.now()};
+    try{localStorage.setItem('twh_ad',JSON.stringify(s))}catch(e){}
+    return s;
+  }
+  try{const s=JSON.parse(localStorage.getItem('twh_ad'));if(s&&Date.now()-s.t<30*864e5)return s}catch(e){}
+  return null;
+})();
+const adLine=adRef?'Ref: ad'+(adRef.ad?' – '+adRef.ad:'')+(adRef.campaign?' ('+adRef.campaign+')':''):null;
 document.querySelectorAll('a[href*="wa.me"],a[href^="mailto:"]').forEach(a=>a.addEventListener('click',()=>track('Contact',{method:a.href.startsWith('mailto')?'email':'whatsapp'})));
 
 const form=document.getElementById('form'),thanks=document.getElementById('thanks');
@@ -442,7 +454,7 @@ form.addEventListener('submit',e=>{
   const d=new Date(v('dt')+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
   const opt=(label,id)=>v(id)?label+v(id):null;
   const lines=[
-    'Hi TheWeddingHub.Ng! I would like to check your availability.','',
+    (adRef?'Hi TheWeddingHub.Ng! I saw your ad and would like to check your availability.':'Hi TheWeddingHub.Ng! I would like to check your availability.'),'',
     'Name: '+v('n1')+(v('n2')?' & '+v('n2'):''),
     'Wedding date: '+d,
     'Coverage: '+v('ty'),
@@ -453,10 +465,11 @@ form.addEventListener('submit',e=>{
     'WhatsApp: '+v('wa'),
     opt('Instagram: ','ig'),
     'Heard about you via: '+v('hr'),
-    opt('\nAbout our day: ','vs')
-  ].filter(x=>x!==null);
+    opt('\nAbout our day: ','vs'),
+    adLine&&'\n'+adLine
+  ].filter(x=>x!==null&&x!==false);
   const url='https://wa.me/2349071817108?text='+encodeURIComponent(lines.join('\n'));
-  track('Lead',{content_name:'Check your date form',coverage:v('ty'),video:v('vd')});
+  track('Lead',{content_name:'Check your date form',coverage:v('ty'),video:v('vd'),source:adRef?'ad':'organic',ad_name:adRef?adRef.ad:''});
   window.open(url,'_blank','noopener');
   thanks.style.display='block';
   thanks.innerHTML='';
