@@ -104,6 +104,22 @@ header.open{background:#fff;color:var(--ink)}
 .grid{columns:3 260px;column-gap:14px}
 .grid button{display:block;width:100%;margin:0 0 14px;padding:0;border:0;background:#eee;cursor:zoom-in;break-inside:avoid}
 .grid img{width:100%;height:auto}
+/* love stories */
+.stories{background:#f6f4f1}
+.stories .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:36px}
+.stories .head p{color:var(--soft);max-width:30em;margin:0}
+.story{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);align-items:center}
+.story .cover{display:block;padding:0;border:0;background:#000;cursor:zoom-in;overflow:hidden}
+.story .cover img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 55%;transition:transform .8s,opacity .4s}
+.story .cover:hover img{transform:scale(1.03);opacity:.92}
+.story .kick{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+.story h3{font-size:clamp(30px,3.4vw,44px);margin-bottom:16px}
+.story .txt>p{color:var(--soft);font-size:17px;max-width:34em}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:26px 0 28px}
+.strip button{padding:0;border:0;background:#ddd;cursor:zoom-in}
+.strip img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover}
+.story .go{border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+.story .go:hover{background:var(--ink);color:#fff}
 /* review */
 .review{background:var(--black);color:#fff;text-align:center}
 .review blockquote{margin:0 auto;max-width:900px}
@@ -158,6 +174,7 @@ dialog img{max-height:88svh;max-width:92vw;object-fit:contain}
 dialog button{position:absolute;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;width:48px;height:48px;font:22px Jost;cursor:pointer}
 .x{top:16px;right:16px}.pv{left:16px;top:50%}.nx{right:16px;top:50%}
 @media(max-width:760px){
+.story{grid-template-columns:minmax(0,1fr)}
 .about,.book{grid-template-columns:minmax(0,1fr)}
 .about .pics{order:-1}
 form{grid-template-columns:minmax(0,1fr)}
@@ -202,6 +219,8 @@ src="https://www.facebook.com/tr?id=1643686063566801&ev=PageView&noscript=1"
           <a href="#album" data-f="white">Weddings</a>
           <a href="#album" data-f="trad">Traditional engagements</a>
           <a href="#album" data-f="pre">Pre-wedding shoots</a>
+          <a href="#album" data-f="civil">Civil weddings</a>
+          <a href="#stories">Love stories</a>
           <a href="#booking">Films (on request)</a>
         </div>
       </li>
@@ -275,9 +294,34 @@ src="https://www.facebook.com/tr?id=1643686063566801&ev=PageView&noscript=1"
         <button data-f="white" aria-pressed="false">White weddings</button>
         <button data-f="trad" aria-pressed="false">Traditional</button>
         <button data-f="pre" aria-pressed="false">Pre-wedding</button>
+        <button data-f="civil" aria-pressed="false">Civil</button>
       </div>
     </div>
     <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band stories" id="stories" aria-labelledby="storiesH">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="storiesH">Love stories</h2>
+      <p>One wedding, start to finish. Open a story to see the whole day the way the couple saw it.</p>
+    </div>
+    <article class="story" data-story="civil">
+      <button class="cover" data-n="9" aria-label="Open the story: a rooftop civil wedding"><img src="images/civil-cheer.jpg" alt="Bride raising her bouquet in celebration as her groom dances beside her on a Lagos rooftop" loading="lazy" width="933" height="1400"></button>
+      <div class="txt">
+        <p class="kick">Civil wedding · Lagos</p>
+        <h3>A rooftop civil wedding</h3>
+        <p>A rose-gold sequin gown, a navy pinstripe suit and a rooftop above Lagos. The vows were quick and the dancing went on for a long time after.</p>
+        <div class="strip">
+          <button data-n="2" aria-label="Open photo 3 of the story"><img src="images/civil-chin.jpg" alt="Groom lifting the bride's chin for a kiss under hanging vines" loading="lazy" width="933" height="1400"></button>
+          <button data-n="3" aria-label="Open photo 4 of the story"><img src="images/civil-heart-hands.jpg" alt="Couple making a heart with their hands" loading="lazy" width="933" height="1400"></button>
+          <button data-n="7" aria-label="Open photo 8 of the story"><img src="images/civil-twirl.jpg" alt="Groom twirling the bride by the pool" loading="lazy" width="933" height="1400"></button>
+          <button data-n="1" aria-label="Open photo 2 of the story"><img src="images/civil-portrait.jpg" alt="Bride in a rose-gold sequin gown and groom in a navy pinstripe suit under hanging vines" loading="lazy" width="933" height="1400"></button>
+        </div>
+        <button class="btn go" data-n="0">View the story · 10 photos</button>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -346,7 +390,7 @@ src="https://www.facebook.com/tr?id=1643686063566801&ev=PageView&noscript=1"
     </div>
     <div>
       <h4>Galleries</h4>
-      <ul><li><a href="#album" data-f="white">White weddings</a></li><li><a href="#album" data-f="trad">Traditional engagements</a></li><li><a href="#album" data-f="pre">Pre-wedding shoots</a></li><li><a href="#booking">Films on request</a></li></ul>
+      <ul><li><a href="#album" data-f="white">White weddings</a></li><li><a href="#album" data-f="trad">Traditional engagements</a></li><li><a href="#album" data-f="pre">Pre-wedding shoots</a></li><li><a href="#album" data-f="civil">Civil weddings</a></li><li><a href="#stories">Love stories</a></li><li><a href="#booking">Films on request</a></li></ul>
     </div>
     <div>
       <h4>Contact</h4>
@@ -399,13 +443,29 @@ const photos=[
   ['bride-under-veil','white','Laughing bride under her veil'],
   ['groom-rooftop','white','Groom leaning on a rooftop post'],
   ['bride-portrait','white','Bride portrait in a high-neck lace gown'],
-  ['trad-bride-portrait','trad','Bride portrait in a burgundy gele']
+  ['trad-bride-portrait','trad','Bride portrait in a burgundy gele'],
+  ['civil-cheer','civil','Bride raising her bouquet in celebration as her groom dances beside her on a Lagos rooftop'],
+  ['civil-chin','civil','Groom lifting the bride\'s chin for a kiss under hanging vines'],
+  ['civil-twirl','civil','Groom twirling the bride by a rooftop pool'],
+  ['civil-portrait','civil','Bride in a rose-gold sequin gown and groom in a navy pinstripe suit under hanging vines']
 ];
+const stories={civil:[
+  ['civil-groom-camera','','Groom crouching to take a photo of his bride among the plants'],
+  ['civil-portrait','','Bride in a rose-gold sequin gown and groom in a navy pinstripe suit under hanging vines'],
+  ['civil-chin','','Groom lifting the bride\'s chin for a kiss under hanging vines'],
+  ['civil-heart-hands','','Couple making a heart with their hands'],
+  ['civil-poolside','','Bride smiling back at the camera as the groom holds her by the pool'],
+  ['civil-walk','','Couple walking hand in hand as the bride lifts her bouquet'],
+  ['civil-dance','','Couple dancing on the rooftop, bouquet in the air'],
+  ['civil-twirl','','Groom twirling the bride by the pool'],
+  ['civil-dance-groom','','Groom dancing while the bride spins with her bouquet'],
+  ['civil-cheer','','Bride raising her bouquet in celebration as her groom dances beside her']
+]};
 const grid=document.getElementById('grid');
 let shown=[];
 const render=f=>{
   shown=photos.filter(p=>f==='all'||p[1]===f);
-  const dims={'bride-portrait':[933,1400],'first-dance':[2000,1600]};
+  const dims={'bride-portrait':[933,1400],'first-dance':[2000,1600],'civil-cheer':[933,1400],'civil-chin':[933,1400],'civil-twirl':[933,1400],'civil-portrait':[933,1400]};
   grid.innerHTML=shown.map((p,i)=>{const [w,h]=dims[p[0]]||[1120,1400];return `<button data-i="${i}" aria-label="Open photo: ${p[2]}"><img src="images/${p[0]}.jpg" alt="${p[2]}" loading="lazy" width="${w}" height="${h}"></button>`}).join('');
   document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
 };
@@ -414,9 +474,10 @@ document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('clic
 document.querySelectorAll('a[data-f]').forEach(a=>a.addEventListener('click',()=>{render(a.dataset.f);closeNav()}));
 
 const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg');
-let cur=0;
-const show=i=>{cur=(i+shown.length)%shown.length;lbImg.src=`images/${shown[cur][0]}.jpg`;lbImg.alt=shown[cur][2]};
-grid.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(+b.dataset.i);lb.showModal()});
+let cur=0,set=[];
+const show=i=>{cur=(i+set.length)%set.length;lbImg.src=`images/${set[cur][0]}.jpg`;lbImg.alt=set[cur][2]};
+grid.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set=shown;show(+b.dataset.i);lb.showModal()});
+document.querySelectorAll('.story').forEach(st=>st.addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(!b)return;set=stories[st.dataset.story];show(+b.dataset.n);lb.showModal()}));
 document.getElementById('lbX').onclick=()=>lb.close();
 document.getElementById('lbP').onclick=()=>show(cur-1);
 document.getElementById('lbN').onclick=()=>show(cur+1);
