@@ -104,6 +104,9 @@ header.open{background:#fff;color:var(--ink)}
 .grid{columns:3 260px;column-gap:14px}
 .grid button{display:block;width:100%;margin:0 0 14px;padding:0;border:0;background:#eee;cursor:zoom-in;break-inside:avoid}
 .grid img{width:100%;height:auto}
+.more{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:24px;text-align:center}
+.more[hidden]{display:none}
+.more p{margin:0;font-size:14px;color:var(--soft)}
 /* love stories */
 .stories{background:#f6f4f1}
 .stories .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:36px}
@@ -182,6 +185,8 @@ footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 footer .wrap>div:first-child{grid-column:1/-1}
 }
 @media(max-width:520px){
+.grid{columns:2;column-gap:8px}
+.grid button{margin-bottom:8px}
 .cer{grid-template-columns:minmax(0,1fr)}
 .hero img{object-position:68% 30%}
 }
@@ -298,6 +303,10 @@ src="https://www.facebook.com/tr?id=1643686063566801&ev=PageView&noscript=1"
       </div>
     </div>
     <div class="grid" id="grid"></div>
+    <div class="more" id="more" hidden>
+      <p id="moreCount"></p>
+      <button class="btn" id="moreBtn" aria-controls="grid">Show more photos</button>
+    </div>
   </div>
 </section>
 
@@ -462,14 +471,27 @@ const stories={civil:[
   ['civil-cheer','','Bride raising her bouquet in celebration as her groom dances beside her']
 ]};
 const grid=document.getElementById('grid');
-let shown=[];
-const render=f=>{
+let shown=[],limit=0;
+const step=()=>matchMedia('(max-width:760px)').matches?8:12;
+const more=document.getElementById('more'),moreBtn=document.getElementById('moreBtn'),moreCount=document.getElementById('moreCount');
+const render=(f,keep)=>{
   shown=photos.filter(p=>f==='all'||p[1]===f);
+  if(!keep)limit=step();
+  const total=shown.length;
+  more.hidden=total<=step();
+  moreCount.textContent=`Showing ${Math.min(limit,total)} of ${total} photos`;
+  moreBtn.textContent=limit<total?'Show more photos':'Show fewer photos';
+  moreBtn.dataset.f=f;
   const dims={'bride-portrait':[933,1400],'first-dance':[2000,1600],'civil-cheer':[933,1400],'civil-chin':[933,1400],'civil-twirl':[933,1400],'civil-portrait':[933,1400]};
-  grid.innerHTML=shown.map((p,i)=>{const [w,h]=dims[p[0]]||[1120,1400];return `<button data-i="${i}" aria-label="Open photo: ${p[2]}"><img src="images/${p[0]}.jpg" alt="${p[2]}" loading="lazy" width="${w}" height="${h}"></button>`}).join('');
+  grid.innerHTML=shown.slice(0,limit).map((p,i)=>{const [w,h]=dims[p[0]]||[1120,1400];return `<button data-i="${i}" aria-label="Open photo: ${p[2]}"><img src="images/${p[0]}.jpg" alt="${p[2]}" loading="lazy" width="${w}" height="${h}"></button>`}).join('');
   document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
 };
 render('all');
+moreBtn.addEventListener('click',()=>{
+  const f=moreBtn.dataset.f;
+  if(limit<shown.length){const first=limit;limit+=step();render(f,true);grid.querySelectorAll('button')[first]?.focus({preventScroll:true})}
+  else{render(f);document.getElementById('album').scrollIntoView()}
+});
 document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>render(b.dataset.f)));
 document.querySelectorAll('a[data-f]').forEach(a=>a.addEventListener('click',()=>{render(a.dataset.f);closeNav()}));
 
