@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Instagram link-in-bio page: phone first, the form before anything else */
+/* Instagram and ad landing page: phone first. Photos, then a short form, then what every package includes */
 :root{color-scheme:light;--ink:#111;--soft:#5c5a57;--line:#e6e2dc;--gold:#a8844e;--black:#0c0c0c;--warm:#f6f4f1}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
@@ -29,7 +29,7 @@ p{margin:0 0 1em}
 .btn:hover{background:#000}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 /* top */
-.top{position:relative;height:min(46svh,420px);min-height:300px;color:#fff;display:grid;align-items:end;background:var(--black);overflow:hidden}
+.top{position:relative;height:min(56svh,500px);min-height:380px;color:#fff;display:grid;align-items:end;background:var(--black);overflow:hidden}
 .top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 28%}
 .top::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,.1) 60%,rgba(0,0,0,.35))}
 .top .logo{position:absolute;top:16px;left:20px;z-index:1;font:600 22px/1 "Cormorant Garamond",serif;text-decoration:none}
@@ -37,9 +37,18 @@ p{margin:0 0 1em}
 .top .col{position:relative;z-index:1;width:100%;padding-bottom:24px}
 .top h1{font-size:clamp(38px,9vw,54px);margin-bottom:6px}
 .top p{margin:0;opacity:.92}
+.top .row{display:flex;gap:10px;margin-top:18px}
+.top .btn{flex:1 1 0;min-height:50px;padding:0 12px;gap:8px}
+.btn.light{background:#fff;color:var(--ink);border-color:#fff}
+.btn.light:hover{background:#eee}
+.btn.ghost{background:rgba(0,0,0,.25);border-color:#fff;color:#fff}
+.btn.ghost:hover{background:rgba(0,0,0,.45)}
+.btn svg{width:18px;height:18px;fill:currentColor;flex:none}
 /* form */
-.formwrap{padding:28px 0 8px}
-.trust{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--soft);margin-bottom:22px}
+.formwrap{padding:36px 0 8px}
+.formwrap h2,.incl h2{font-size:34px;margin-bottom:6px}
+.formwrap .sub{color:var(--soft);margin-bottom:20px}
+.trust{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--soft);padding-top:18px}
 .trust b{color:var(--ink);font-weight:500}
 form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 18px}
 .f{display:grid;gap:4px}
@@ -51,14 +60,14 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink)}
 .note{font-size:13px;color:var(--soft);margin:0}
 .thanks{display:none;padding:16px;background:var(--warm);border-left:2px solid var(--gold)}
 /* review */
-.review{background:var(--black);color:#fff;text-align:center;padding:56px 20px;margin-top:40px}
+.review{background:var(--black);color:#fff;text-align:center;padding:56px 20px;margin-top:48px}
 .review q{display:block;font:italic 500 clamp(32px,8vw,48px)/1.12 "Cormorant Garamond",serif;quotes:"\201C" "\201D"}
 .review cite{display:block;margin-top:14px;font-style:normal;color:#bdb8b0;font-size:15px}
 .stats{list-style:none;margin:28px auto 0;padding:0;max-width:640px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:1px solid #2a2a2a;padding-top:24px}
 .stats b{display:block;font:500 clamp(28px,7vw,40px)/1 "Cormorant Garamond",serif}
 .stats span{font-size:13px;color:#bdb8b0}
 /* slideshow */
-.work{padding:48px 0 8px}
+.work{padding:28px 0 8px}
 .work .col{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px}
 .work h2{font-size:34px}
 .arrows{display:flex;gap:8px}
@@ -67,6 +76,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink)}
 .slides::-webkit-scrollbar{display:none}
 .slides img{flex:0 0 78%;max-width:380px;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:center;background:#eee}
 .hint{font-size:13px;color:var(--soft);text-align:center;margin:12px 0 0}
+/* includes */
+.incl{padding:48px 0 8px}
+.incl ul{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--line)}
+.incl li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.incl li::before{content:"";width:9px;height:9px;margin-top:9px;border-radius:50%;background:var(--gold)}
+.incl .note{margin-top:14px}
 /* story */
 .story{padding:48px 20px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:start}
 .story img{width:120px;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
@@ -111,28 +126,65 @@ src="https://www.facebook.com/tr?id=1643686063566801&ev=PageView&noscript=1"
   <div class="col">
     <h1>Check your date</h1>
     <p>Tell us about your wedding. We'll reply on WhatsApp within 24 hours.</p>
+    <div class="row">
+      <a class="btn light" href="#form-top">Check my date</a>
+      <a class="btn ghost" data-wa href="https://wa.me/2349071817108?text=Hi%20TheWeddingHub.Ng%2C%20I%27d%20like%20to%20check%20if%20you%27re%20available%20for%20my%20wedding." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.9 13.9 0 0 0 5.3 4.7c2 .8 2.7.9 3.7.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.8L.1 24l6.3-1.7A11.8 11.8 0 0 0 23.8 12a11.7 11.7 0 0 0-3.4-8.4z"/></svg>WhatsApp us</a>
+    </div>
   </div>
 </section>
 
 <main>
+<div class="col trust"><span><b>30</b> weddings</span><span><b>50+</b> five-star reviews</span><span>Lagos based, happy to travel</span></div>
+
+<section class="work" aria-labelledby="workH">
+  <div class="col">
+    <h2 id="workH">Our work</h2>
+    <div class="arrows"><button id="prev" aria-label="Previous photo">‹</button><button id="next" aria-label="Next photo">›</button></div>
+  </div>
+  <div class="slides" id="slides" tabindex="0" aria-label="Photo slideshow">
+    <img src="../images/lace-couple-full.jpg" alt="Bride in an off-shoulder lace gown with her groom standing behind her">
+    <img src="../images/trad-entrance.jpg" alt="Bride in blue aso-oke dancing in through cheering guests">
+    <img src="../images/civil-cheer.jpg" alt="Bride raising her bouquet in celebration as her groom dances beside her on a Lagos rooftop" loading="lazy">
+    <img src="../images/igbo-couple-laugh.jpg" alt="Laughing couple in matching antelope-print Igbo attire" loading="lazy">
+    <img src="../images/first-dance.jpg" alt="Couple kissing during their first dance as sparks fill the stage" loading="lazy">
+    <img src="../images/trad-couple-blue.jpg" alt="Couple in matching sky-blue agbada and iro and buba" loading="lazy">
+    <img src="../images/bride-beaded-smile.jpg" alt="Smiling bride in a beaded mermaid gown" loading="lazy">
+    <img src="../images/civil-chin.jpg" alt="Groom lifting the bride's chin for a kiss under hanging vines" loading="lazy">
+    <img src="../images/prewed-black-portrait.jpg" alt="Couple in black velvet and a black tuxedo" loading="lazy">
+  </div>
+  <p class="hint">Swipe for more · <a href="../#album">see the full portfolio</a></p>
+</section>
+
 <section class="formwrap" id="form-top">
   <div class="col">
-    <div class="trust"><span><b>30</b> weddings</span><span><b>50+</b> five-star reviews</span><span>Lagos based, happy to travel</span></div>
+    <h2>Is your date free?</h2>
+    <p class="sub">Four quick questions. We'll take it from there on WhatsApp.</p>
     <form id="form" novalidate>
       <div class="f"><label for="n1">Your name *</label><input id="n1" required autocomplete="name"></div>
-      <div class="f"><label for="n2">Partner's name</label><input id="n2"></div>
       <div class="f"><label for="dt">Wedding date *</label><input id="dt" type="date" required></div>
       <div class="f"><label for="ty">What are we photographing?</label>
         <select id="ty"><option>Traditional + white wedding</option><option>Traditional engagement only</option><option>White wedding only</option><option>Pre-wedding shoot</option></select></div>
       <div class="f"><label for="vn">Venue or city</label><input id="vn" placeholder="e.g. Lekki, Lagos"></div>
-      <div class="f"><label for="gs">Number of guests</label><select id="gs"><option>Under 100</option><option>100 – 300</option><option>300 – 600</option><option>600+</option></select></div>
-      <div class="f"><label for="vd">Video too?</label><select id="vd"><option>Photos only</option><option>Photos + video</option><option>Not sure yet</option></select></div>
-      <div class="f"><label for="ig">Your Instagram handle</label><input id="ig" placeholder="@" autocapitalize="off"></div>
-      <div class="f full"><label for="vs">Anything else about your day?</label><textarea id="vs"></textarea></div>
       <div class="full"><button class="btn" type="submit">Send on WhatsApp</button></div>
       <p class="note full">This opens WhatsApp with your details filled in. Just tap send.</p>
       <div class="thanks full" id="thanks" role="status"></div>
     </form>
+  </div>
+</section>
+
+<section class="incl" aria-labelledby="inclH">
+  <div class="col">
+    <h2 id="inclH">Every package includes</h2>
+    <ul>
+      <li>A pre-wedding shoot, so you're relaxed in front of the camera on the day</li>
+      <li>A lead photographer and a team, so no moment is missed</li>
+      <li>500+ carefully edited photos in your own online gallery</li>
+      <li>A sneak peek within 48 hours of your wedding</li>
+      <li>A premium photobook</li>
+      <li>A large wall frame for your home</li>
+      <li>Your full gallery in 4–6 weeks</li>
+    </ul>
+    <p class="note">Ask us on WhatsApp for the full package guide.</p>
   </div>
 </section>
 
@@ -144,28 +196,6 @@ src="https://www.facebook.com/tr?id=1643686063566801&ev=PageView&noscript=1"
     <li><b>50+</b><span>five-star reviews</span></li>
     <li><b>Lagos</b><span>& anywhere you marry</span></li>
   </ul>
-</section>
-
-<section class="work" aria-labelledby="workH">
-  <div class="col">
-    <h2 id="workH">Recent work</h2>
-    <div class="arrows"><button id="prev" aria-label="Previous photo">‹</button><button id="next" aria-label="Next photo">›</button></div>
-  </div>
-  <div class="slides" id="slides" tabindex="0" aria-label="Photo slideshow">
-    <img src="../images/lace-couple-full.jpg" alt="Bride in an off-shoulder lace gown with her groom standing behind her" loading="lazy">
-    <img src="../images/trad-entrance.jpg" alt="Bride in blue aso-oke dancing in through cheering guests" loading="lazy">
-    <img src="../images/igbo-couple-laugh.jpg" alt="Laughing couple in matching antelope-print Igbo attire" loading="lazy">
-    <img src="../images/first-dance.jpg" alt="Couple kissing during their first dance as sparks fill the stage" loading="lazy">
-    <img src="../images/bridal-party.jpg" alt="Bride and groom with their bridal party on a staircase" loading="lazy">
-    <img src="../images/trad-couple-blue.jpg" alt="Couple in matching sky-blue agbada and iro and buba" loading="lazy">
-    <img src="../images/bride-beaded-smile.jpg" alt="Smiling bride in a beaded mermaid gown" loading="lazy">
-    <img src="../images/prewed-black-portrait.jpg" alt="Couple in black velvet and a black tuxedo" loading="lazy">
-    <img src="../images/couple-grey-suit.jpg" alt="Bride touching the chin of her groom in a grey suit" loading="lazy">
-    <img src="../images/trad-couple-seated.jpg" alt="Bride in blue aso-oke laughing with her seated groom" loading="lazy">
-    <img src="../images/hand-kiss.jpg" alt="Groom kissing the bride's hand" loading="lazy">
-    <img src="../images/trad-couple-stage.jpg" alt="Couple in burgundy aso-oke under stage lights" loading="lazy">
-  </div>
-  <p class="hint">Swipe for more · <a href="../#album">see the full portfolio</a></p>
 </section>
 
 <section class="col story" aria-labelledby="storyH">
@@ -192,7 +222,7 @@ src="https://www.facebook.com/tr?id=1643686063566801&ev=PageView&noscript=1"
   <p class="legal">© 2026 TheWeddingHub.Ng. This page uses the Meta Pixel to count visits and enquiries so we can measure our adverts.</p>
 </footer>
 
-<a class="wa" href="https://wa.me/2349071817108?text=Hi%20TheWeddingHub.Ng%2C%20I%27d%20like%20to%20check%20if%20you%27re%20available%20for%20my%20wedding." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.9 13.9 0 0 0 5.3 4.7c2 .8 2.7.9 3.7.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.8L.1 24l6.3-1.7A11.8 11.8 0 0 0 23.8 12a11.7 11.7 0 0 0-3.4-8.4z"/></svg></a>
+<a class="wa" data-wa href="https://wa.me/2349071817108?text=Hi%20TheWeddingHub.Ng%2C%20I%27d%20like%20to%20check%20if%20you%27re%20available%20for%20my%20wedding." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.9 13.9 0 0 0 5.3 4.7c2 .8 2.7.9 3.7.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.8L.1 24l6.3-1.7A11.8 11.8 0 0 0 23.8 12a11.7 11.7 0 0 0-3.4-8.4z"/></svg></a>
 
 <script>
 {
@@ -211,6 +241,9 @@ const adRef=(()=>{
 const adLine=adRef?'Ref: ad'+(adRef.ad?' – '+adRef.ad:'')+(adRef.campaign?' ('+adRef.campaign+')':''):null;
 document.querySelectorAll('a[href*="wa.me"],a[href^="mailto:"]').forEach(a=>a.addEventListener('click',()=>track('Contact',{method:a.href.startsWith('mailto')?'email':'whatsapp',page:'book'})));
 
+// Chat buttons: tell us the ad too, so WhatsApp chats from ads can be counted
+if(adRef)document.querySelectorAll('a[data-wa]').forEach(a=>{a.href='https://wa.me/2349071817108?text='+encodeURIComponent("Hi TheWeddingHub.Ng! I saw your ad and I'd like to check if you're available for my wedding.\n\n"+adLine)});
+
 const slides=document.getElementById('slides');
 const step=d=>{const w=slides.querySelector('img').getBoundingClientRect().width+10;slides.scrollBy({left:d*w,behavior:'smooth'})};
 document.getElementById('prev').onclick=()=>step(-1);
@@ -227,18 +260,14 @@ form.addEventListener('submit',e=>{
   const opt=(label,id)=>v(id)?label+v(id):null;
   const lines=[
     (adRef?'Hi TheWeddingHub.Ng! I saw your ad and would like to check your availability.':'Hi TheWeddingHub.Ng! I found you on Instagram and would like to check your availability.'),'',
-    'Name: '+v('n1')+(v('n2')?' & '+v('n2'):''),
+    'Name: '+v('n1'),
     'Wedding date: '+d,
     'Coverage: '+v('ty'),
     opt('Venue/city: ','vn'),
-    'Guests: '+v('gs'),
-    'Video: '+v('vd'),
-    opt('Instagram: ','ig'),
-    opt('\nAbout our day: ','vs'),
     adLine&&'\n'+adLine
   ].filter(x=>x!==null&&x!==false);
   const url='https://wa.me/2349071817108?text='+encodeURIComponent(lines.join('\n'));
-  track('Lead',{content_name:'Check your date page',coverage:v('ty'),video:v('vd'),source:adRef?'ad':'organic',ad_name:adRef?adRef.ad:''});
+  track('Lead',{content_name:'Check your date page',coverage:v('ty'),source:adRef?'ad':'organic',ad_name:adRef?adRef.ad:''});
   window.open(url,'_blank','noopener');
   thanks.innerHTML='';
   thanks.append(`Thank you, ${v('n1').split(' ')[0]}! WhatsApp should now be open with your details filled in. Just tap send. If it didn't open, `);
